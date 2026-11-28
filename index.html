@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#245a7a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-icon.svg">
+  <link rel="apple-touch-icon" href="./icons/app-icon-192.png">
+
+  <title>合格ナビ</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/adventure.css">
+</head>
+
+<body class="adventure">
+
+  <main class="main">
+
+    <section class="setup setup-workbench" id="expedition-setup" aria-labelledby="setup-title" hidden>
+      <header class="setup-intro">
+        <p class="eyebrow">EXPEDITION PREP</p>
+        <h1 class="setup-title" id="setup-title">冒険の準備</h1>
+        <p>試験の日程と、学ぶ科目を地図に登録しよう。</p>
+        <nav class="setup-route" aria-label="準備メニュー">
+          <a href="#setup-dates">日程</a><a href="#setup-pace">学習時間</a><a href="#setup-worlds">科目</a>
+        </nav>
+      </header>
+
+
+      <form
+        id="js-setup-form"
+        class="setup-form"
+      >
+        <fieldset class="prep-stage" id="setup-dates">
+          <legend>試験の日程</legend>
+          <p class="prep-hint">日程が決まっていなければ、空欄のまま進めます。</p>
+
+
+        <!-- =========================
+        試験名
+        ========================== -->
+        <div class="form-group">
+
+          <label for="exam-name">
+            試験名
+          </label>
+
+          <input
+            type="text"
+            id="exam-name"
+            placeholder="例：高卒認定試験"
+          >
+
+        </div>
+
+
+
+        <!-- =========================
+        試験日
+        ========================== -->
+        <div class="form-group">
+
+          <p class="form-label">
+            試験日
+          </p>
+
+
+          <div class="exam-date-group">
+
+            <div class="exam-date-item">
+
+              <label for="exam-date-1">
+                1日目
+              </label>
+
+              <input
+                type="date"
+                id="exam-date-1"
+              >
+
+            </div>
+
+
+            <div class="exam-date-item">
+
+              <label for="exam-date-2">
+                2日目
+              </label>
+
+              <input
+                type="date"
+                id="exam-date-2"
+              >
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        </fieldset>
+
+        <fieldset class="prep-stage" id="setup-pace">
+          <legend>旅のペース</legend>
+        <div class="form-group">
+
+          <label for="study-minutes">
+            1日の勉強時間
+          </label>
+
+          <select id="study-minutes">
+
+            <option value="30">
+              30分
+            </option>
+
+            <option value="60" selected>
+              60分
+            </option>
+
+            <option value="90">
+              90分
+            </option>
+
+            <option value="120">
+              120分
+            </option>
+
+          </select>
+
+        </div>
+        </fieldset>
+
+
+
+        <!-- =========================
+        受験科目
+        ========================== -->
+        <fieldset class="form-group subjects-group prep-stage" id="setup-worlds">
+
+          <legend>
+            巡る科目
+          </legend>
+          <p class="prep-hint">受験する科目を選びます。科目ごとの日程はあとから設定できます。</p>
+
+
+          <!-- 数学 -->
+          <div class="subject-item">
+
+            <label class="subject-check">
+
+              <input
+                type="checkbox"
+                name="subject"
+                value="math"
+                data-name="数学"
+              >
+
+              数学
+
+            </label>
+
+            <select
+              class="subject-date"
+              data-subject="math"
+              disabled
+            >
+              <option value="">
+                受験日を選択
+              </option>
+            </select>
+
+          </div>
+
+
+
+          <!-- 英語 -->
+          <div class="subject-item">
+
+            <label class="subject-check">
+
+              <input
+                type="checkbox"
+                name="subject"
+                value="english"
+                data-name="英語"
+              >
+
+              英語
+
+            </label>
+
+            <select
+              class="subject-date"
+              data-subject="english"
+              disabled
+            >
+              <option value="">
+                受験日を選択
+              </option>
+            </select>
+
+          </div>
+
+
+
+          <!-- 公共 -->
+          <div class="subject-item">
+
+            <label class="subject-check">
+
+              <input
+                type="checkbox"
+                name="subject"
+                value="public"
+                data-name="公共"
+              >
+
+              公共
+
+            </label>
+
+            <select
+              class="subject-date"
+              data-subject="public"
+              disabled
+            >
+              <option value="">
+                受験日を選択
+              </option>
+            </select>
+
+          </div>
+
+
+
+          <!-- 地理 -->
+          <div class="subject-item">
+
+            <label class="subject-check">
+
+              <input
+                type="checkbox"
+                name="subject"
+                value="geography"
+                data-name="地理"
+              >
+
+              地理
+
+            </label>
+
+            <select
+              class="subject-date"
+              data-subject="geography"
+              disabled
+            >
+              <option value="">
+                受験日を選択
+              </option>
+            </select>
+
+          </div>
+
+
+
+          <!-- 歴史 -->
+          <div class="subject-item">
+
+            <label class="subject-check">
+
+              <input
+                type="checkbox"
+                name="subject"
+                value="history"
+                data-name="歴史"
+              >
+
+              歴史
+
+            </label>
+
+            <select
+              class="subject-date"
+              data-subject="history"
+              disabled
+            >
+              <option value="">
+                受験日を選択
+              </option>
+            </select>
+
+          </div>
+
+
+
+          <!-- 科学と人間生活 -->
+          <div class="subject-item">
+
+            <label class="subject-check">
+
+              <input
+                type="checkbox"
+                name="subject"
+                value="science"
+                data-name="科学と人間生活"
+              >
+
+              科学と人間生活
+
+            </label>
+
+            <select
+              class="subject-date"
+              data-subject="science"
+              disabled
+            >
+              <option value="">
+                受験日を選択
+              </option>
+            </select>
+
+          </div>
+
+
+
+          <!-- 生物基礎 -->
+          <div class="subject-item">
+
+            <label class="subject-check">
+
+              <input
+                type="checkbox"
+                name="subject"
+                value="biology"
+                data-name="生物基礎"
+              >
+
+              生物基礎
+
+            </label>
+
+            <select
+              class="subject-date"
+              data-subject="biology"
+              disabled
+            >
+              <option value="">
+                受験日を選択
+              </option>
+            </select>
+
+          </div>
+
+        </fieldset>
+
+
+
+        <!-- =========================
+        送信ボタン
+        ========================== -->
+        <button
+          type="submit"
+          class="button"
+        >
+          学習計画を作って出発
+        </button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/v2-shell.js"></script>
+  <script src="./js/pwa.js"></script>
+
+</body>
+</html>

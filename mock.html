@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#245a7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/app-icon.svg">
+  <link rel="apple-touch-icon" href="./icons/app-icon-192.png">
+<title>模擬試験 | 合格ナビ</title>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/adventure.css">
+</head>
+<body class="adventure">
+<main class="main"><section class="study"><header class="study-header"><p class="section-subtitle">MOCK EXAM</p><h1 class="section-title">学習用模擬試験</h1><p class="study-topic">公式の合否判定ではなく、学習用の確認テストです。</p></header>
+<section class="study-card mock-preparation" id="mock-setup"><h2>試験の準備</h2><label for="mock-subject">科目</label><select id="mock-subject"></select><label for="mock-mode">モード</label><select id="mock-mode"><option value="practice">総合練習（暫定）</option><option value="exam" disabled>本試験対策（未提供）</option></select><p id="mock-preview" aria-live="polite"></p><p>総合練習は既存教材を使います。本試験の出題形式・時間・配点とは異なります。</p><p class="study-text">終了時に全問へ回答していれば、正答率や終了方法にかかわらず100 XPの対象です。初回実績も全問回答が条件です。未回答がある場合も、結果は履歴に残ります。</p><button class="button" id="mock-start" type="button">試験を始める</button></section>
+<p id="mock-status" role="status"></p>
+<section class="study-card" id="mock-exam" hidden><div class="mock-clock"><p id="mock-timer"></p><p id="mock-answered"></p></div><p><span id="mock-number"></span> / <span id="mock-total"></span> 問</p><h2 id="mock-question" class="study-question"></h2><div id="mock-choices" class="choice-list"></div>
+  <div class="mock-pagination"><button class="expedition-back" id="mock-prev" type="button" disabled>前へ</button><button class="button" id="mock-next" type="button">次へ</button></div>
+  <div class="mock-exit-actions"><button class="expedition-back mock-submit" id="mock-finish" type="button">提出する</button><a class="expedition-back" href="./home.html">中断してホームへ</a></div>
+</section>
+<section class="study-card" id="mock-result" hidden><h2 class="study-card-title">学習用模擬試験の結果</h2><p id="mock-score" class="result-score"></p><p id="mock-rate"></p><progress id="mock-meter" class="field-progress" aria-label="正答率" max="100"></progress><p id="mock-message" class="study-text"></p><p id="mock-reward-status" class="study-text" aria-live="polite"></p><h3>見直す単元</h3><ul id="mock-weak" class="artifact-list"></ul><a class="expedition-back" href="./adventure.html?view=review">復習の予定を見る</a><a class="button" href="./home.html">ホームへ戻る</a></section></section></main>
+<script type="module" src="./js/mock.js"></script><script type="module" src="./js/v2-shell.js"></script><script src="./js/pwa.js"></script>
+</body></html>

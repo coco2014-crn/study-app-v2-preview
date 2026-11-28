@@ -1,0 +1,1340 @@
+/* ========================================
+基本設定
+======================================== */
+
+#js-lesson-text {
+  white-space: pre-line;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+
+  font-family:
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+
+  background-color: #f5f6f8;
+
+  color: #333;
+}
+
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+
+.main {
+  padding: 40px 20px;
+}
+
+
+
+/* ========================================
+設定画面
+======================================== */
+
+.setup {
+  max-width: 600px;
+
+  margin: 0 auto;
+
+  padding: 32px;
+
+  background-color: #fff;
+
+  border-radius: 16px;
+}
+
+
+.setup-title {
+  margin-top: 0;
+
+  text-align: center;
+
+  font-size: 32px;
+}
+
+
+.setup-text {
+  margin-bottom: 32px;
+
+  text-align: center;
+
+  line-height: 1.8;
+}
+
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-bottom: 24px;
+}
+
+
+.form-label {
+  margin: 0;
+
+  font-weight: bold;
+}
+
+
+input,
+select {
+  width: 100%;
+
+  padding: 12px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 8px;
+
+  font-size: 16px;
+
+  background-color: #fff;
+}
+
+
+fieldset {
+  padding: 0;
+
+  border: none;
+}
+
+
+legend {
+  margin-bottom: 16px;
+
+  font-weight: bold;
+}
+
+
+.exam-date-group {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 16px;
+}
+
+
+.exam-date-item {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+.subjects-group {
+  gap: 0;
+}
+
+
+.subject-item {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1.5fr;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 12px 0;
+
+  border-bottom:
+    1px solid #eee;
+}
+
+
+.subject-check {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.subject-check input {
+  width: auto;
+}
+
+
+.subject-date:disabled {
+  background-color: #eee;
+
+  cursor: not-allowed;
+}
+
+
+.button {
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+
+
+/* ========================================
+ホーム
+======================================== */
+
+.home {
+  max-width: 700px;
+
+  margin: 0 auto;
+}
+
+
+.home-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 24px;
+}
+
+
+.home-label {
+  margin: 0 0 4px;
+
+  font-size: 13px;
+}
+
+
+.home-title {
+  margin: 0;
+
+  font-size: 28px;
+}
+
+
+.setting-link {
+  padding: 8px 14px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 8px;
+
+  color: #333;
+
+  text-decoration: none;
+
+  background-color: #fff;
+}
+
+
+
+/* ========================================
+カウントダウン
+======================================== */
+
+.countdown-card {
+  margin-bottom: 24px;
+
+  padding: 32px;
+
+  text-align: center;
+
+  background-color: #fff;
+
+  border-radius: 16px;
+}
+
+
+.countdown-label {
+  margin:
+    0 0 8px;
+}
+
+
+.countdown {
+  margin: 0;
+
+  font-size: 24px;
+}
+
+
+.countdown-number {
+  margin: 0 6px;
+
+  font-size: 56px;
+
+  font-weight: bold;
+}
+
+
+.exam-date-text {
+  margin:
+    10px 0 0;
+
+  font-size: 14px;
+}
+
+
+
+/* ========================================
+各セクション
+======================================== */
+
+.today-section,
+.subject-section {
+  margin-bottom: 24px;
+
+  padding: 24px;
+
+  background-color: #fff;
+
+  border-radius: 16px;
+}
+
+
+.section-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+
+.section-subtitle {
+  margin:
+    0 0 3px;
+
+  font-size: 11px;
+}
+
+
+.section-title {
+  margin: 0;
+
+  font-size: 22px;
+}
+
+
+.today-total {
+  margin: 0;
+}
+
+
+
+/* ========================================
+今日の学習
+======================================== */
+
+.today-study-list {
+  margin-bottom: 24px;
+}
+
+
+.today-study-item {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 16px 0;
+
+  border-bottom:
+    1px solid #eee;
+}
+
+
+.today-subject-name {
+  margin:
+    0 0 4px;
+
+  font-weight: bold;
+}
+
+
+.today-study-detail {
+  margin: 0;
+
+  font-size: 13px;
+}
+
+
+.today-study-time {
+  margin: 0;
+
+  white-space: nowrap;
+}
+
+
+.today-study-time strong {
+  font-size: 24px;
+}
+
+
+
+/* ========================================
+科目
+======================================== */
+
+.subject-card {
+  padding: 18px 0;
+
+  border-bottom:
+    1px solid #eee;
+}
+
+
+.subject-card:last-child {
+  border-bottom: none;
+}
+
+
+.subject-card-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+
+.subject-name {
+  margin: 0;
+
+  font-size: 18px;
+}
+
+
+.subject-days {
+  font-size: 13px;
+}
+
+
+.subject-date-text {
+  margin:
+    8px 0 12px;
+
+  font-size: 13px;
+}
+
+
+
+/* ========================================
+進捗バー
+======================================== */
+
+.progress {
+  width: 100%;
+
+  height: 10px;
+
+  overflow: hidden;
+
+  background-color: #eee;
+
+  border-radius: 20px;
+}
+
+
+.progress-bar {
+  height: 100%;
+
+  background-color: #333;
+
+  border-radius: 20px;
+}
+
+
+.progress-text {
+  margin:
+    6px 0 0;
+
+  font-size: 12px;
+}
+
+
+
+/* ========================================
+スマートフォン
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+  .main {
+    padding: 20px 14px;
+  }
+
+
+  .setup {
+    padding: 22px 18px;
+  }
+
+
+  .exam-date-group {
+    grid-template-columns: 1fr;
+  }
+
+
+  .subject-item {
+    grid-template-columns: 1fr;
+  }
+
+
+  .countdown-card {
+    padding: 24px 16px;
+  }
+
+
+  .countdown-number {
+    font-size: 48px;
+  }
+
+
+  .today-section,
+  .subject-section {
+    padding: 20px 16px;
+  }
+
+}
+
+/* ========================================
+   Ver.2 Adventure UI
+======================================== */
+:root { --v2-bg:#0b1028; --v2-panel:#15183b; --v2-panel-2:#202052; --v2-text:#f8f7ff; --v2-muted:#a6a7c9; --v2-lime:#c8f45b; --v2-yellow:#ffd86a; --v2-purple:#8b72ff; }
+body { background: radial-gradient(circle at 50% -15%, #31256d 0, #0b1028 42rem); color:var(--v2-text); min-height:100vh; }
+.main { padding:24px 16px 104px; }
+.v2-shell { max-width:760px; margin:auto; }
+.v2-topbar { border:0; margin-bottom:20px; }
+.home-label,.eyebrow { color:var(--v2-lime); letter-spacing:.14em; font-size:.72rem; font-weight:800; margin:0 0 6px; }
+.home-title { color:var(--v2-text); font-size:clamp(1.35rem,5vw,2rem); }
+.top-actions { display:flex; align-items:center; gap:10px; }
+.level-pill { background:var(--v2-lime); color:#171633; border-radius:999px; padding:8px 12px; font-weight:900; font-size:.85rem; }
+.icon-link { width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:#242653; color:var(--v2-text); text-decoration:none; font-size:1.25rem; }
+.countdown-card,.today-section,.weekly-plan-section,.mission-card,.subject-card { background:linear-gradient(145deg,rgba(37,38,91,.96),rgba(17,19,52,.98)); border:1px solid rgba(155,139,255,.22); box-shadow:0 18px 50px rgba(0,0,0,.22); }
+.v2-hero-card { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:210px; padding:24px; overflow:hidden; position:relative; }
+.v2-hero-card:after { content:""; position:absolute; width:180px; height:180px; right:-60px; top:-70px; background:#8b72ff; opacity:.15; filter:blur(20px); border-radius:50%; }
+.hero-title { line-height:1.6; font-size:1.05rem; margin:14px 0 16px; }
+.hero-title strong { color:var(--v2-text); font-size:1.28rem; }
+.xp-row { display:flex; align-items:baseline; gap:8px; color:var(--v2-muted); font-size:.82rem; }.xp-row strong { color:var(--v2-yellow); font-size:1.4rem; }.xp-track { height:10px; background:#0c1030; border-radius:99px; overflow:hidden; width:min(52vw,270px); margin-top:7px; }.xp-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--v2-lime),var(--v2-yellow)); transition:width .7s ease; }
+.cat-companion { min-width:110px; text-align:center; position:relative; z-index:1; }.cat-companion img { display:block; width:132px; height:132px; object-fit:contain; margin:auto; filter:drop-shadow(0 10px 12px rgba(0,0,0,.3)); }.cat-companion span { display:block; color:var(--v2-lime); font-size:.72rem; font-weight:700; white-space:nowrap; margin-top:-2px; }
+.mission-card { display:flex; justify-content:space-between; align-items:center; margin:16px 0; padding:18px 20px; border-color:rgba(200,244,91,.3); }.mission-card h2 { margin:0 0 4px; font-size:1.1rem; }.mission-card p:last-child { margin:0; color:var(--v2-muted); font-size:.88rem; }.mission-reward { color:var(--v2-yellow); white-space:nowrap; }.mission-reward strong { font-size:1.4rem; }
+.section-title { color:var(--v2-text); }.section-subtitle { color:var(--v2-purple); font-weight:800; letter-spacing:.12em; }.today-section,.weekly-plan-section { padding:22px; }.button { background:linear-gradient(135deg,var(--v2-lime),#9bd53e); color:#12152d; min-height:52px; box-shadow:0 8px 20px rgba(200,244,91,.18); }.setting-link,.subject-action-button { background:#252653; color:var(--v2-text); }.subject-card { color:var(--v2-text); }.today-study-detail,.weekly-plan-description,.weekly-plan-empty { color:var(--v2-muted); }
+.v2-bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,760px); z-index:20; display:grid; grid-template-columns:repeat(4,1fr); padding:10px 8px calc(10px + env(safe-area-inset-bottom)); background:rgba(10,13,37,.94); border-top:1px solid rgba(155,139,255,.25); backdrop-filter:blur(16px); }.v2-bottom-nav a { color:var(--v2-muted); text-decoration:none; text-align:center; font-size:.72rem; font-weight:700; min-height:44px; }.v2-bottom-nav span { display:block; color:var(--v2-purple); font-size:1.3rem; line-height:1.2; }.v2-bottom-nav .is-active,.v2-bottom-nav .is-active span { color:var(--v2-lime); }
+@media (max-width:420px) { .v2-hero-card { padding:18px; }.cat-companion { min-width:80px; }.cat-companion img { width:100px; height:100px; }.cat-companion span { font-size:.62rem; }.hero-title { font-size:.95rem; }.hero-title strong { font-size:1.1rem; }.mission-card { padding:16px; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+.v2-adventure-panel { margin-top:16px; padding:22px; background:linear-gradient(160deg,#171a45,#0f1230); border:1px solid rgba(139,114,255,.25); border-radius:18px; }.panel-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; }.panel-heading h2 { margin:0 0 14px; font-size:1.2rem; }.panel-heading a { color:var(--v2-lime); font-size:.8rem; }.map-list { display:grid; gap:9px; }.map-node { display:flex; align-items:center; gap:12px; padding:12px; min-height:60px; color:var(--v2-text); text-decoration:none; background:rgba(255,255,255,.045); border-left:3px solid var(--accent); border-radius:12px; }.map-icon { color:var(--accent); font-size:1.3rem; }.map-node span:nth-child(2) { flex:1; }.map-node strong,.map-node small { display:block; }.map-node small { color:var(--v2-muted); font-size:.75rem; margin-top:3px; }.map-node b { color:var(--accent); font-size:.82rem; }.v2-lower-panels { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }.record-panel { padding:15px; border-radius:14px; background:#242653; }.record-panel strong { display:block; color:var(--v2-yellow); font-size:1.8rem; }.record-panel > span { color:var(--v2-muted); font-size:.76rem; }.record-meta,.collection-dots { color:var(--v2-muted); font-size:.72rem; margin-top:10px; }.record-meta b { color:var(--v2-text); }.collection-dots { color:var(--v2-lime); letter-spacing:5px; min-height:18px; }.badge-row { display:flex; gap:7px; flex-wrap:wrap; margin-top:16px; }.badge-row .eyebrow { width:100%; }.badge-chip { display:flex; align-items:center; gap:5px; padding:7px 9px; border-radius:99px; background:#242653; color:#77799f; font-size:.7rem; }.badge-chip i { font-style:normal; }.badge-chip.is-earned { color:#171633; background:var(--v2-lime); font-weight:800; }
+@media (max-width:420px) { .v2-lower-panels { grid-template-columns:1fr; } .v2-adventure-panel { padding:17px; } }
+
+/* スマートフォン学習モード: 片手操作とセーフエリアを優先 */
+@media screen and (max-width: 600px) {
+  body { font-size: 16px; }
+  .main { padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .setup, .study-card, .countdown-card, .today-section, .weekly-plan-section { padding: 20px 16px; border-radius: 12px; }
+  .setup-title, .home-title { font-size: 26px; }
+  .button, .choice-item, .setting-link, .subject-action-button { min-height: 44px; }
+  .button { padding: 12px 14px; }
+  input, select { min-height: 44px; font-size: 16px; }
+  .choice-list { gap: 10px; }
+  .choice-item { display: flex; align-items: center; padding: 12px 10px; line-height: 1.5; }
+  .choice-item input { flex: 0 0 auto; width: 20px; height: 20px; margin-right: 10px; }
+  .study-question, .study-text, #js-lesson-text { line-height: 1.8; overflow-wrap: anywhere; }
+  .study-material { margin: 16px 0; overflow: hidden; }
+  .study-material svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 12px auto; }
+  .exam-date-group, .subject-item { grid-template-columns: 1fr; gap: 8px; }
+  .home-header { align-items: flex-start; gap: 8px; }
+  .setting-link { display: inline-flex; align-items: center; justify-content: center; padding: 8px; }
+}
+
+/* ========================================
+   開発用エリア
+======================================== */
+
+.developer-section {
+  margin-top: 40px;
+  padding: 24px;
+  background-color: #fff;
+  border: 1px dashed #aaa;
+  border-radius: 12px;
+}
+
+.developer-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.developer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.developer-button {
+  padding: 10px 16px;
+  border: 1px solid #999;
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.developer-button:hover {
+  opacity: 0.7;
+}
+
+.developer-button-danger {
+  border-color: #c44;
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+  .developer-buttons {
+    flex-direction: column;
+  }
+
+  .developer-button {
+    width: 100%;
+  }
+
+}
+
+/* ========================================
+   診断テスト
+======================================== */
+
+.diagnostic {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.diagnostic-header,
+.diagnostic-result-header {
+  margin-bottom: 28px;
+}
+
+.diagnostic-title {
+  margin: 4px 0 0;
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.diagnostic-description {
+  margin-top: 12px;
+  color: #666;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   診断進捗
+======================================== */
+
+.diagnostic-progress-area {
+  margin-bottom: 20px;
+}
+
+.diagnostic-progress-text {
+  margin-bottom: 8px;
+  text-align: right;
+  font-size: 14px;
+  color: #666;
+}
+
+
+/* ========================================
+   問題カード
+======================================== */
+
+.question-card {
+  padding: 28px;
+  background-color: #fff;
+  border-radius: 16px;
+}
+
+.question-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.question-subject,
+.question-topic {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: #f1f2f4;
+  font-size: 13px;
+}
+
+.question-text {
+  margin: 0 0 24px;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   選択肢
+======================================== */
+
+.choice-list {
+  display: grid;
+  gap: 12px;
+}
+
+.choice-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.choice-item:hover {
+  background-color: #f7f7f7;
+}
+
+.choice-item input {
+  width: auto;
+}
+
+
+/* ========================================
+   自信度
+======================================== */
+
+.confidence-area {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 14px;
+}
+
+.confidence-title {
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+
+.confidence-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 18px;
+  cursor: pointer;
+}
+
+.confidence-item input {
+  width: auto;
+}
+
+
+/* ========================================
+   診断結果
+======================================== */
+
+.diagnostic-result {
+  width: 100%;
+}
+
+.diagnostic-summary-card {
+  padding: 28px;
+  background-color: #fff;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.diagnostic-summary-label {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.diagnostic-score {
+  margin: 10px 0 0;
+  font-size: 20px;
+}
+
+.diagnostic-score strong {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.diagnostic-score-percent {
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   最優先単元
+======================================== */
+
+.diagnostic-priority-card {
+  margin-top: 20px;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 16px;
+  border: 2px solid #ddd;
+}
+
+.diagnostic-priority-label {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.diagnostic-priority-title {
+  margin: 8px 0 0;
+  font-size: 26px;
+}
+
+.diagnostic-priority-score {
+  margin: 12px 0 0;
+}
+
+.diagnostic-priority-score strong {
+  font-size: 30px;
+}
+
+.diagnostic-priority-text {
+  margin: 8px 0 0;
+}
+
+
+/* ========================================
+   単元別診断結果
+======================================== */
+
+.diagnostic-topic-section {
+  margin-top: 36px;
+}
+
+.diagnostic-topic-list {
+  display: grid;
+  gap: 16px;
+}
+
+.diagnostic-topic-card {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 14px;
+}
+
+.diagnostic-topic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.diagnostic-topic-header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diagnostic-topic-number {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: 50%;
+  background-color: #f1f2f4;
+  font-size: 13px;
+}
+
+.diagnostic-topic-name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.diagnostic-topic-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.diagnostic-topic-data {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+
+.diagnostic-topic-data > div {
+  padding: 12px;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.diagnostic-topic-data-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #777;
+}
+
+.diagnostic-topic-understanding {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #666;
+}
+
+
+/* ========================================
+   診断結果ボタン
+======================================== */
+
+.diagnostic-result-buttons {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.diagnostic-link-button {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+  .diagnostic-title {
+    font-size: 25px;
+  }
+
+  .question-card {
+    padding: 20px;
+  }
+
+  .question-text {
+    font-size: 19px;
+  }
+
+  .confidence-item {
+    display: flex;
+    margin: 12px 0 0;
+  }
+
+  .diagnostic-topic-header {
+    align-items: flex-start;
+  }
+
+  .diagnostic-topic-data {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* ========================================
+   数学ロードマップ
+======================================== */
+
+.study-roadmap {
+  margin-top: 24px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 14px;
+}
+
+.roadmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+
+/* ========================================
+   概要
+======================================== */
+
+.roadmap-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.roadmap-summary > div {
+  padding: 12px 8px;
+  background-color: #fff;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.roadmap-summary span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #777;
+}
+
+.roadmap-summary strong {
+  font-size: 18px;
+}
+
+
+/* ========================================
+   状態
+======================================== */
+
+.roadmap-status {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.roadmap-status-good {
+  background-color: #eef5ef;
+}
+
+.roadmap-status-tight {
+  background-color: #fff8e8;
+}
+
+.roadmap-status-shortage {
+  background-color: #fff0f0;
+}
+
+
+/* ========================================
+   日別計画
+======================================== */
+
+.roadmap-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.roadmap-day {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background-color: #fff;
+  border-radius: 8px;
+}
+
+.roadmap-date {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.roadmap-task {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.roadmap-minutes {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.roadmap-more {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.roadmap-complete {
+  margin: 10px 0 0;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+  .roadmap-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .roadmap-day {
+    grid-template-columns: 70px 1fr;
+  }
+
+  .roadmap-minutes {
+    grid-column: 2;
+  }
+
+}
+
+/* ========================================
+   7日間 学習スケジュール
+======================================== */
+
+.weekly-plan-section {
+  margin-top: 40px;
+}
+
+.weekly-plan-description {
+  margin: 8px 0 20px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.weekly-plan-list {
+  display: grid;
+  gap: 12px;
+}
+
+
+/* ========================================
+   1日
+======================================== */
+
+.weekly-plan-day {
+  padding: 18px;
+  background-color: #fff;
+  border-radius: 14px;
+  border: 1px solid #eee;
+}
+
+.weekly-plan-day.is-today {
+  border-width: 2px;
+}
+
+
+/* ========================================
+   日付
+======================================== */
+
+.weekly-plan-date-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.weekly-plan-date {
+  margin: 0;
+  font-weight: 700;
+}
+
+.weekly-plan-today-label {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #f1f2f4;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   科目
+======================================== */
+
+.weekly-plan-tasks {
+  display: grid;
+  gap: 8px;
+}
+
+.weekly-plan-task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 14px;
+  background-color: #f7f7f7;
+  border-radius: 9px;
+}
+
+.weekly-plan-subject {
+  font-size: 15px;
+}
+
+.weekly-plan-detail {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.weekly-plan-minutes {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.weekly-plan-empty {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+  .weekly-plan-task {
+    align-items: flex-start;
+  }
+
+}
+
+/* ========================================
+   科目別アクション
+======================================== */
+
+.subject-action-area {
+  margin-top: 22px;
+}
+
+.subject-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subject-action-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 9px;
+  background-color: #222;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.subject-action-button:hover {
+  opacity: 0.8;
+}
+
+.subject-action-button-sub {
+  background-color: #eee;
+  color: #333;
+}
+
+.subject-action-button.is-disabled {
+  background-color: #ddd;
+  color: #888;
+  cursor: default;
+}
+
+.subject-action-button.is-disabled:hover {
+  opacity: 1;
+}
+
+
+/* ========================================
+   診断概要
+======================================== */
+
+.subject-diagnostic-summary,
+.subject-diagnostic-empty {
+  margin-top: 14px;
+}
+
+.subject-diagnostic-empty {
+  padding: 12px 14px;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+}
+
+.subject-diagnostic-empty p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.subject-diagnostic-weak {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.study-example-choices {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding-left: 28px;
+  line-height: 1.6;
+}
+
+.study-example-choices[hidden] {
+  display: none;
+}
+
+.subject-preparing-text {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #777;
+}
+
+
+/* ========================================
+   スマホ
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+  .subject-action-buttons {
+    flex-direction: column;
+  }
+
+  .subject-action-button {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#245a7a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-icon.svg">
+  <link rel="apple-touch-icon" href="./icons/app-icon-192.png">
+
+  <title>
+    学習 | 合格ナビ
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="./css/style.css"
+  >
+
+<link rel="stylesheet" href="./css/adventure.css">
+</head>
+
+
+<body class="adventure">
+
+  <main class="main">
+
+    <section class="study">
+
+      <header class="study-header">
+
+        <p class="section-subtitle">
+          STUDY
+        </p>
+
+        <h1
+          id="js-study-title"
+          class="section-title"
+        >
+          今日の学習
+        </h1>
+
+        <p
+          id="js-study-topic"
+          class="study-topic"
+        >
+        </p>
+
+      </header>
+
+
+      <!-- =====================================
+           解説
+      ====================================== -->
+
+      <section
+        id="js-lesson-area"
+        class="study-card"
+      >
+
+        <h2 class="study-card-title">
+          まずここを確認
+        </h2>
+
+        <div
+          id="js-lesson-text"
+          class="study-text"
+        >
+        </div>
+
+        <div id="js-lesson-material" class="study-material" hidden></div>
+
+
+        <button
+          type="button"
+          id="js-example-button"
+          class="button"
+        >
+          例題を見る
+        </button>
+
+      </section>
+
+
+
+      <!-- =====================================
+           例題
+      ====================================== -->
+
+      <section
+        id="js-example-area"
+        class="study-card"
+        hidden
+      >
+
+        <h2 class="study-card-title">
+          例題
+        </h2>
+
+        <p
+          id="js-example-question"
+          class="study-question"
+        >
+        </p>
+
+        <ol id="js-example-choices" class="study-example-choices" hidden></ol>
+
+        <h3 class="lesson-label">答え</h3>
+        <p
+          id="js-example-answer"
+          class="study-example-answer"
+        >
+        </p>
+
+        <h3 class="lesson-label">解き方</h3>
+        <div
+          id="js-example-explanation"
+          class="study-text"
+        >
+        </div>
+
+
+        <button
+          type="button"
+          id="js-practice-button"
+          class="button"
+        >
+          練習問題へ
+        </button>
+
+      </section>
+
+
+
+      <!-- =====================================
+           練習問題
+      ====================================== -->
+
+      <section
+        id="js-practice-area"
+        class="study-card"
+        hidden
+      >
+
+        <div class="study-practice-header">
+
+          <p>
+            問題
+            <span id="js-practice-current">
+              1
+            </span>
+
+            /
+
+            <span id="js-practice-total">
+              3
+            </span>
+          </p>
+
+        </div>
+
+
+        <h2
+          id="js-practice-question"
+          class="study-question"
+        >
+        </h2>
+
+
+        <div
+          id="js-practice-choices"
+          class="choice-list"
+        >
+        </div>
+
+
+        <button
+          type="button"
+          id="js-answer-button"
+          class="button"
+        >
+          答え合わせ
+        </button>
+
+
+        <div
+          id="js-answer-result"
+          class="study-answer-result"
+          hidden
+        >
+
+          <p
+            id="js-answer-result-title"
+            class="study-answer-title"
+          >
+          </p>
+
+          <p id="js-answer-pair" class="answer-pair"></p>
+
+          <p
+            id="js-answer-explanation"
+            class="study-text"
+          >
+          </p>
+
+
+          <button
+            type="button"
+            id="js-next-question-button"
+            class="button"
+          >
+            次の問題へ
+          </button>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =====================================
+           結果
+      ====================================== -->
+
+      <section
+        id="js-study-result"
+        class="study-card"
+        hidden
+      >
+
+        <p class="section-subtitle">
+          RESULT
+        </p>
+
+        <h2 class="study-card-title">
+          今日の学習結果
+        </h2>
+
+
+        <p class="result-score">
+
+          正解数：
+
+          <strong id="js-practice-score">
+            0
+          </strong>
+
+          <span id="js-result-rate"></span>
+
+        </p>
+
+
+        <p
+          id="js-result-message"
+          class="study-text"
+        >
+        </p>
+        <p id="js-next-review-date" class="study-text" hidden></p>
+
+
+        <div class="study-clear-actions">
+          <a id="js-next-adventure" class="button" href="./adventure.html">次の学習へ</a>
+          <a class="expedition-back" href="./home.html">今日はここまで</a>
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <script
+    type="module"
+    src="./js/study.js"
+  ></script>
+  <script type="module" src="./js/v2-shell.js"></script>
+  <script src="./js/pwa.js"></script>
+
+</body>
+
+</html>
