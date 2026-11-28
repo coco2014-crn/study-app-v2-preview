@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#245a7a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-icon.svg">
+  <link rel="apple-touch-icon" href="./icons/app-icon-192.png">
+
+  <title>
+    実力診断テスト | 合格ナビ
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="./css/style.css"
+  >
+
+</head>
+
+
+<body>
+
+  <main class="main">
+
+    <section class="diagnostic">
+
+
+      <!-- =====================================
+           診断テスト
+      ====================================== -->
+
+      <div id="js-diagnostic-area">
+
+        <header class="diagnostic-header">
+
+          <p class="section-subtitle">
+            DIAGNOSTIC TEST
+          </p>
+
+
+          <h1
+            id="js-diagnostic-title"
+            class="diagnostic-title"
+          >
+            実力診断テスト
+          </h1>
+
+
+          <p
+            id="js-diagnostic-description"
+            class="diagnostic-description"
+          >
+          </p>
+
+        </header>
+
+
+
+        <!-- =====================================
+             進捗
+        ====================================== -->
+
+        <div class="diagnostic-progress-area">
+
+          <p class="diagnostic-progress-text">
+
+            <span id="js-current-number">
+              1
+            </span>
+
+            /
+
+            <span id="js-total-number">
+              0
+            </span>
+
+            問
+
+          </p>
+
+
+          <div class="progress">
+
+            <div
+              id="js-question-progress"
+              class="progress-bar"
+            >
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             問題
+        ====================================== -->
+
+        <section class="question-card">
+
+          <div class="question-meta">
+
+            <span
+              id="js-subject-name"
+              class="question-subject"
+            >
+            </span>
+
+
+            <span
+              id="js-topic-name"
+              class="question-topic"
+            >
+            </span>
+
+          </div>
+
+
+          <h2
+            id="js-question"
+            class="question-text"
+          >
+          </h2>
+
+
+          <div
+            id="js-choices"
+            class="choice-list"
+          >
+          </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             自信度
+        ====================================== -->
+
+        <section class="confidence-area">
+
+          <p class="confidence-title">
+            この問題、自信はある？
+          </p>
+
+
+          <label class="confidence-item">
+
+            <input
+              type="radio"
+              name="confidence"
+              value="2"
+            >
+
+            <span>
+              わかる
+            </span>
+
+          </label>
+
+
+          <label class="confidence-item">
+
+            <input
+              type="radio"
+              name="confidence"
+              value="1"
+            >
+
+            <span>
+              ちょっと不安
+            </span>
+
+          </label>
+
+
+          <label class="confidence-item">
+
+            <input
+              type="radio"
+              name="confidence"
+              value="0"
+            >
+
+            <span>
+              わからない
+            </span>
+
+          </label>
+
+        </section>
+
+
+
+        <button
+          type="button"
+          id="js-next-button"
+          class="button"
+        >
+          次の問題へ
+        </button>
+
+      </div>
+
+
+
+      <!-- =====================================
+           診断結果
+      ====================================== -->
+
+      <section
+        id="js-result"
+        class="diagnostic-result"
+        hidden
+      >
+
+        <header class="diagnostic-result-header">
+
+          <p class="section-subtitle">
+            RESULT
+          </p>
+
+
+          <h1
+            id="js-result-title"
+            class="diagnostic-title"
+          >
+            診断結果
+          </h1>
+
+
+          <p class="diagnostic-description">
+
+            正解数だけではなく、
+            どこから勉強するとよいかを確認します。
+
+          </p>
+
+        </header>
+
+
+
+        <!-- =================================
+             総合結果
+        ================================== -->
+
+        <div class="diagnostic-summary-card">
+
+          <p class="diagnostic-summary-label">
+            総合結果
+          </p>
+
+
+          <p class="diagnostic-score">
+
+            <strong id="js-score">
+              0
+            </strong>
+
+            <span>
+              /
+            </span>
+
+            <span id="js-result-total">
+              0
+            </span>
+
+            <span>
+              問正解
+            </span>
+
+          </p>
+
+
+          <p
+            id="js-score-percent"
+            class="diagnostic-score-percent"
+          >
+            正答率 0%
+          </p>
+
+        </div>
+
+
+
+        <!-- =================================
+             最優先単元
+        ================================== -->
+
+        <div
+          id="js-priority-result"
+          class="diagnostic-priority-card"
+        >
+        </div>
+
+
+
+        <!-- =================================
+             単元別
+        ================================== -->
+
+        <section class="diagnostic-topic-section">
+
+          <div class="section-header">
+
+            <div>
+
+              <p class="section-subtitle">
+                TOPICS
+              </p>
+
+              <h2 class="section-title">
+                単元別の結果
+              </h2>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="js-topic-result"
+            class="diagnostic-topic-list"
+          >
+          </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             ボタン
+        ================================== -->
+
+        <div class="diagnostic-result-buttons">
+
+          <a
+            href="./home.html"
+            class="button diagnostic-link-button"
+          >
+            ホームへ戻る
+          </a>
+
+
+          <a
+            href="./study.html"
+            id="js-study-link"
+            class="button diagnostic-link-button"
+          >
+            この結果から学習を始める
+          </a>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <script
+    type="module"
+    src="./js/diagnostic.js"
+  ></script>
+  <script src="./js/pwa.js"></script>
+
+</body>
+
+</html>
