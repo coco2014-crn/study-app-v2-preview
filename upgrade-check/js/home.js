@@ -12,12 +12,45 @@ import {
   getUserData,
   saveUserData,
   getDiagnosticResult,
-  resetSubjectLearningData,
-  resetStudyHistory
+  getJson,
+  getStudyHistory,
+  saveJsonBatch
 } from "./utils/storage.js";
 import { exportData, importData } from "./utils/storage.js";
 
-import { getStudySubject } from "./data/subjects.js";
+import { getStudySubject, studySubjects } from "./data/subjects.js";
+
+const requestedView = new URLSearchParams(location.search).get("view");
+const view = requestedView === "settings" || location.hash === "#data-management" ? "settings"
+  : requestedView === "subjects" ? "subjects" : "home";
+document.querySelector("#home-dashboard").hidden = view !== "home";
+document.querySelector("#subject-details").hidden = view !== "subjects";
+document.querySelector("#data-management").hidden = view !== "settings";
+
+function resetLearning(id) {
+  const all = !id;
+  const ids = all ? Object.keys(studySubjects) : [id];
+  const game = getJson("v2Progress", {}) || {};
+  const mission = all || game.mission?.subject === id ? null : game.mission;
+  const changes = {
+    studyHistory: all ? [] : getStudyHistory().filter(row => row.subject !== id),
+    v2Progress: {
+      schemaVersion: 2, xp: 0, mission, badges: [], collections: [],
+      events: all ? [] : (game.events || []).filter(row => row.subject !== id),
+      missionDates: all ? [] : (game.missionDates || []).filter(date => mission || date !== game.mission?.date)
+    }
+  };
+  const mock = getJson("mockExam", null);
+  if (all || mock?.exam?.subjectId === id) changes.mockExam = null;
+  for (const subject of ids) {
+    changes[`diagnosticResult_${subject}`] = null;
+    changes[`studyProgress_${subject}`] = {};
+    changes[`diagnosticDraft_${subject}`] = null;
+    changes[`studyDraft_${subject}`] = null;
+  }
+  try { saveJsonBatch(changes); location.reload(); }
+  catch { alert("学習データをリセットできませんでした。保存領域を確認してください。"); }
+}
 
 
 // ========================================
@@ -129,6 +162,7 @@ const resetAllLearningButton =
 const exportDataButton = document.querySelector("#js-export-data");
 const importDataInput = document.querySelector("#js-import-data");
 const dataStatus = document.querySelector("#js-data-status");
+document.querySelector("#js-choose-backup")?.addEventListener("click", () => importDataInput?.click());
 
 if (exportDataButton) exportDataButton.addEventListener("click", () => {
   const blob = new Blob([exportData()], { type: "application/json" });
@@ -210,6 +244,7 @@ function formatDate(
       `${dateString}T00:00:00`
     );
 
+  if (!Number.isFinite(date.getTime())) return "";
 
   return (
     `${date.getFullYear()}年` +
@@ -232,6 +267,7 @@ function calculateDiagnosticUnderstanding(
   diagnosticResult,
   topics = getDiagnosticTopics(diagnosticResult)
 ) {
+  topics = topics.filter(topic => Number.isFinite(topic.weaknessScore));
 
   if (
     !diagnosticResult
@@ -643,6 +679,10 @@ function displayWeeklyPlan(
 // 数学 おすすめ学習順
 // ========================================
 
+function formatWeakness(score) {
+  return Number.isFinite(score) ? score : "未評価";
+}
+
 function createLearningOrderHtml() {
 
   const order =
@@ -679,7 +719,7 @@ function createLearningOrderHtml() {
           </span>
 
           <strong>
-            苦手度 ${topic.score}
+            苦手度 ${formatWeakness(topic.score)}
           </strong>
 
         </div>
@@ -937,7 +977,7 @@ function createDiagnosticResultHtml(
   } else if (topic) {
     weakTopicHtml = `
       <p class="subject-diagnostic-weak">
-        現在の最優先：<strong>${topic.topicName}</strong>・苦手度${topic.weaknessScore}
+        現在の最優先：<strong>${topic.topicName}</strong>・苦手度 ${formatWeakness(topic.weaknessScore)}
       </p>
     `;
   }
@@ -1034,7 +1074,7 @@ function createSubjectTopicHtml(subjectId, diagnostic) {
 
             ${getLearningState(topic)}・苦手度
 
-            （${topic.weaknessScore}）
+            （${formatWeakness(topic.weaknessScore)}）
             ${status}
 
           </strong>
@@ -1143,6 +1183,7 @@ function displaySubjects(
         getDaysRemaining(
           subject.examDate
         );
+      const examDateLabel = formatDate(subject.examDate);
 
 
       const diagnostic =
@@ -1270,7 +1311,7 @@ const dueReviewTopic =
           </h3>
 
           <span class="subject-days">
-            あと${days}日
+            ${Number.isFinite(days) ? `あと${days}日` : "試験日未定"}
           </span>
 
         </div>
@@ -1280,9 +1321,7 @@ const dueReviewTopic =
 
           試験日：
 
-          ${formatDate(
-            subject.examDate
-          )}
+          ${examDateLabel || "未定"}
 
         </p>
 
@@ -1327,23 +1366,6 @@ const dueReviewTopic =
 
       `;
 
-
-      const resetArea = document.createElement("div");
-      resetArea.classList.add("developer-buttons");
-      const resetButton = document.createElement("button");
-      resetButton.type = "button";
-      resetButton.classList.add("developer-button", "developer-button-danger");
-      resetButton.textContent = "この科目の学習データをリセット";
-      resetButton.addEventListener("click", function() {
-        const confirmed = confirm(
-          subject.name + "の診断結果・学習進捗・学習履歴をリセットします。よろしいですか？"
-        );
-        if (!confirmed) return;
-        resetSubjectLearningData(subject.id);
-        window.location.reload();
-      });
-      resetArea.appendChild(resetButton);
-      card.appendChild(resetArea);
 
       subjectListElement.appendChild(
         card
@@ -1410,11 +1432,11 @@ function initializeHome() {
   // ======================================
 
   const firstExamDate = userData.examDates?.find(date => date && Number.isFinite(getDaysRemaining(date)));
-  daysRemainingElement.closest(".countdown").hidden = !firstExamDate;
-  if (firstExamDate) {
+  daysRemainingElement.closest(".countdown").hidden = !firstExamDate || getDaysRemaining(firstExamDate) < 0;
+  if (firstExamDate && getDaysRemaining(firstExamDate) >= 0) {
     daysRemainingElement.textContent = getDaysRemaining(firstExamDate);
   }
-  firstExamDateElement.textContent = firstExamDate ? formatDate(firstExamDate) : "日程未定";
+  firstExamDateElement.textContent = firstExamDate ? formatDate(firstExamDate) : "試験日未定";
 
 
   // ======================================
@@ -1441,9 +1463,19 @@ function initializeHome() {
   // 科目一覧
   // ======================================
 
-  displaySubjects(
-    userData.subjects
-  );
+  if (view === "subjects") displaySubjects(userData.subjects);
+  if (view === "settings") {
+    for (const subject of Object.values(studySubjects)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "developer-button developer-button-danger";
+      button.textContent = `${subject.name}をリセット`;
+      button.addEventListener("click", () => {
+        if (confirm(`${subject.name}の診断・進捗・履歴と関連する報酬を削除します。試験設定は保持されます。続けますか？`)) resetLearning(subject.id);
+      });
+      document.querySelector("#subject-resets").append(button);
+    }
+  }
 
 }
 
@@ -1470,7 +1502,7 @@ function updateStartButton(userData) {
   if (startButton) {
     startButton.disabled = !subject;
     startButton.textContent = subject
-      ? `${getStudySubject(subject.id).name}の学習を始める`
+      ? "今日の冒険をはじめる"
       : "教材準備中";
   }
   return subject;
@@ -1503,15 +1535,11 @@ if (resetAllLearningButton) {
     if (!userData || !Array.isArray(userData.subjects)) return;
 
     const confirmed = confirm(
-      "選択中のすべての科目の診断結果・学習進捗と、全科目の学習履歴をリセットします。設定内容は残ります。よろしいですか？"
+      "全7科目の診断・進捗・履歴、途中の模試、XPと報酬を削除します。試験設定は保持されます。続けますか？"
     );
     if (!confirmed) return;
 
-    for (const subjectId of new Set(userData.subjects.map(subject => subject.id))) {
-      resetSubjectLearningData(subjectId);
-    }
-    resetStudyHistory();
-    window.location.reload();
+    resetLearning();
   });
 }
 

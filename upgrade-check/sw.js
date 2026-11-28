@@ -1,7 +1,11 @@
-const CACHE_PREFIX = "gounavi-upgrade-rehearsal-v1-";
-const CACHE_NAME = "gounavi-upgrade-rehearsal-v1-1";
+const CACHE_PREFIX = "gounavi-upgrade-rehearsal-v2-";
+const CACHE_NAME = "gounavi-upgrade-rehearsal-v2-1";
+const ART_MANIFEST = "./assets/v2/asset-manifest.json";
 const ASSETS = [
-  "./index.html", "./home.html", "./diagnostic.html", "./study.html", "./mock.html",
+  "./index.html", "./home.html", "./diagnostic.html", "./study.html", "./mock.html", "./adventure.html",
+  "./assets/adventurer-cat.png", "./assets/adventure-night.png", ART_MANIFEST, "./assets/v2/icons/ui.svg",
+  "./js/v2-home.js", "./js/core/v2-game.js",
+  "./css/adventure.css", "./js/adventure.js", "./js/v2-shell.js", "./js/v2-art.js",
   "./css/style.css", "./manifest.webmanifest", "./icons/app-icon.svg", "./icons/app-icon-192.png", "./icons/app-icon-512.png",
   "./js/main.js", "./js/home.js", "./js/diagnostic.js", "./js/study.js", "./js/mock.js", "./js/pwa.js", "./js/questions.js",
   "./js/analysis/weakness.js",
@@ -20,7 +24,14 @@ if (new URL(scope).pathname !== "/study-app-v2-preview/upgrade-check/") throw ne
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(ASSETS.map(path => new Request(new URL(path, scope), { cache: "reload" })));
+    const manifest = await fetch(new URL(ART_MANIFEST, scope), { cache: "reload" });
+    if (!manifest.ok) throw new Error("Asset manifest unavailable");
+    const { files } = await manifest.json();
+    const art = Object.keys(files).map(path => {
+      if (!/^(backgrounds|worlds|maps|badges|collections)\/[a-z0-9-]+\.webp$/.test(path)) throw new Error("Invalid app asset");
+      return `./assets/v2/${path}`;
+    });
+    await cache.addAll([...ASSETS, ...art].map(path => new Request(new URL(path, scope), { cache: "reload" })));
     await self.skipWaiting();
   })());
 });
@@ -40,9 +51,10 @@ self.addEventListener("fetch", event => {
   const relative = url.pathname.slice(new URL(scope).pathname.length);
   if (relative === "") url.pathname += "index.html";
   url.search = "";
-  if (!ASSETS.includes("./" + (relative || "index.html"))) return;
+  if (!ASSETS.includes("./" + (relative || "index.html")) && !relative.startsWith("assets/v2/")) return;
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    return await cache.match(url.href) || fetch(event.request);
+    const cached = await caches.match(url.href, { cacheName: CACHE_NAME });
+    if (cached) return cached;
+    return self.navigator.onLine === false ? Response.error() : fetch(event.request);
   })());
 });

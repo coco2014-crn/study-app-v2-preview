@@ -55,7 +55,7 @@ function getSubjectStudyDetail(subject, currentDate) {
   // 未来日も、既存の復習予約を予定日で判定する。学習済みとは仮定しない。
   const review = getDueReviewTopic(subject.id, currentDate);
   if (review) {
-    return { detail: "定着チェック：" + review.topicName, type: "review", weakness };
+    return { detail: "定着チェック：" + review.topicName, topic: review.topic, type: "review", weakness };
   }
 
   const priority = getHighestPriorityTopic(subject.id);
@@ -63,7 +63,7 @@ function getSubjectStudyDetail(subject, currentDate) {
     const detail = priority.priorityReason === "prerequisite"
       ? "基礎：" + priority.topicName + " → 目標：" + priority.targetTopicName
       : "重点学習：" + priority.topicName;
-    return { detail, type: "study", weakness };
+    return { detail, topic: priority.topic, type: "study", weakness };
   }
 
   return {
@@ -125,6 +125,7 @@ function createDayPlan(subjects, currentDate, studyMinutes, counts, lastDates) {
       minutes,
       detail: detail.detail,
       type: detail.type,
+      topic: detail.topic,
       priority: Math.round(priority)
     });
     todayCounts[subject.id] = (todayCounts[subject.id] || 0) + 1;

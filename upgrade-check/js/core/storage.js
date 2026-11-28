@@ -46,13 +46,24 @@ export function exportData(environment = "learner") { const store = backend(); c
 const record = value => Boolean(value && typeof value === "object" && !Array.isArray(value));
 export function validateImport(text) {
   const value = typeof text === "string" ? parse(text) : text;
-  if (!record(value) || value.schemaVersion !== CURRENT_SCHEMA_VERSION ||
+  if (!record(value) || ![1, CURRENT_SCHEMA_VERSION].includes(value.schemaVersion) ||
       !Object.hasOwn(PREFIX, value.environment) || !record(value.data)) throw new Error("データ形式が不正です");
   for (const [key, entry] of Object.entries(value.data)) {
     const data = record(entry) && Object.hasOwn(entry, "data") ? entry.data : entry;
     const valid = key === "studyHistory" ? Array.isArray(data) && data.every(record)
       : key === "userData" ? record(data) && Array.isArray(data.subjects) && data.subjects.every(subject => record(subject) && typeof subject.id === "string" && typeof subject.name === "string")
       : /^diagnosticResult_[a-z]+$/.test(key) ? data === null || (record(data) && Array.isArray(data.answers) && data.answers.every(record))
+      : key === "v2Progress" ? record(data) && Number.isSafeInteger(data.xp) && data.xp >= 0 &&
+        ["claimedHistoryIds", "badges", "collections"].every(field =>
+          data[field] === undefined || (Array.isArray(data[field]) && data[field].every(id => typeof id === "string"))) &&
+        (data.missionDates === undefined || (Array.isArray(data.missionDates) && data.missionDates.every(date => /^\d{4}-\d{2}-\d{2}$/.test(date)))) &&
+        (data.events === undefined || (Array.isArray(data.events) && data.events.every(event => record(event) &&
+          ["id", "subject", "topic", "date"].every(field => typeof event[field] === "string") &&
+          /^\d{4}-\d{2}-\d{2}$/.test(event.date) && ["normal", "review", "mock", "diagnostic"].includes(event.mode) &&
+          Number.isSafeInteger(event.questions) && event.questions >= 0 &&
+          (event.mockRewardEligible === undefined || event.mode === "mock" && event.mockRewardEligible === false))))
+      : key === "v2Options" ? record(data) && typeof data.reduceMotion === "boolean" &&
+        (data.reduceClear === undefined || typeof data.reduceClear === "boolean")
       : /^(bundle|mockExam|studyProgress_[a-z]+|(diagnostic|study)Draft_[a-z]+)$/.test(key) && (data === null || record(data));
     if (!valid) throw new Error("バックアップに不正な項目があります");
   }
@@ -62,7 +73,10 @@ export function validateImport(text) {
 export function importData(text, environment = "learner", previous = exportData(environment)) {
   const value = validateImport(text);
   if (value.environment !== environment) throw new Error("異なるプロフィールのバックアップです");
-  writeScoped("development", `backup-${Date.now()}`, JSON.parse(previous));
+  let backupId = `backup-${Date.now()}`;
+  while (backend().getItem(scopedKey(environment, backupId)) !== null) backupId += "-1";
+  const snapshot = { sourceEnvironment: environment, snapshot: JSON.parse(previous) };
+  writeScoped(environment, backupId, snapshot);
   const items = Object.fromEntries(Object.entries(value.data).map(([key, entry]) =>
     [key, record(entry) && Object.hasOwn(entry, "data") ? entry.data : entry]
   ));

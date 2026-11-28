@@ -14,28 +14,31 @@
   <title>合格ナビ</title>
 
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/adventure.css">
 </head>
 
-<body>
+<body class="adventure">
 
   <main class="main">
 
-    <section class="setup">
-
-      <h1 class="setup-title">
-        合格ナビ
-      </h1>
-
-      <p class="setup-text">
-        試験日から逆算して、
-        合格までの学習計画を作ります。
-      </p>
+    <section class="setup setup-workbench" id="expedition-setup" aria-labelledby="setup-title" hidden>
+      <header class="setup-intro">
+        <p class="eyebrow">EXPEDITION PREP</p>
+        <h1 class="setup-title" id="setup-title">冒険の準備</h1>
+        <p>試験の日程と、学ぶ科目を地図に登録しよう。</p>
+        <nav class="setup-route" aria-label="準備メニュー">
+          <a href="#setup-dates">日程</a><a href="#setup-pace">学習時間</a><a href="#setup-worlds">科目</a>
+        </nav>
+      </header>
 
 
       <form
         id="js-setup-form"
         class="setup-form"
       >
+        <fieldset class="prep-stage" id="setup-dates">
+          <legend>試験の日程</legend>
+          <p class="prep-hint">日程が決まっていなければ、空欄のまま進めます。</p>
 
 
         <!-- =========================
@@ -102,9 +105,10 @@
 
 
 
-        <!-- =========================
-        1日の勉強時間
-        ========================== -->
+        </fieldset>
+
+        <fieldset class="prep-stage" id="setup-pace">
+          <legend>旅のペース</legend>
         <div class="form-group">
 
           <label for="study-minutes">
@@ -132,17 +136,19 @@
           </select>
 
         </div>
+        </fieldset>
 
 
 
         <!-- =========================
         受験科目
         ========================== -->
-        <fieldset class="form-group subjects-group">
+        <fieldset class="form-group subjects-group prep-stage" id="setup-worlds">
 
           <legend>
-            受験科目
+            巡る科目
           </legend>
+          <p class="prep-hint">受験する科目を選びます。科目ごとの日程はあとから設定できます。</p>
 
 
           <!-- 数学 -->
@@ -364,7 +370,7 @@
           type="submit"
           class="button"
         >
-          学習計画を作る
+          学習計画を作って出発
         </button>
 
       </form>
@@ -375,6 +381,7 @@
 
 
   <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/v2-shell.js"></script>
   <script src="./js/pwa.js"></script>
 
 </body>

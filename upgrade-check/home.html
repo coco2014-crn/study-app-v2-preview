@@ -1,274 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
   <meta name="robots" content="noindex, nofollow">
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-  >
-  <meta name="theme-color" content="#245a7a">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101830">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-icon.svg">
   <link rel="apple-touch-icon" href="./icons/app-icon-192.png">
-
-  <title>
-    ホーム | 合格ナビ
-  </title>
-
-  <link
-    rel="stylesheet"
-    href="./css/style.css"
-  >
+  <title>ホーム | 高認合格ナビ</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/adventure.css">
 </head>
-
-<body>
-
-  <main class="main">
-
-    <section class="home">
-
-      <!-- ======================================
-           ヘッダー
-      ======================================= -->
-
-      <header class="home-header">
-
+<body class="adventure">
+<main class="main v2-shell">
+  <div class="home">
+    <div id="home-dashboard">
+      <header class="dashboard-header">
         <div>
-
-          <p class="home-label">
-            EXAM
-          </p>
-
-          <h1
-            id="js-exam-name"
-            class="home-title"
-          >
-            試験名
-          </h1>
-
+          <h1>高認合格ナビ</h1>
+          <p id="js-exam-name"></p>
+          <p class="exam-window"><span class="countdown">試験まであと <strong id="js-days-remaining"></strong> 日 · </span><span id="js-first-exam-date">試験日未定</span></p>
         </div>
-
-
-        <a
-          href="./index.html"
-          class="setting-link"
-        >
-          設定
-        </a>
-
-        <a href="./mock.html" class="setting-link">模擬試験</a>
-
+        <a href="./home.html?view=settings" class="icon-link" aria-label="設定"><svg class="ui-icon" width="24" height="24" aria-hidden="true"><use href="./assets/v2/icons/ui.svg#settings"></use></svg></a>
       </header>
 
-
-      <!-- ======================================
-           カウントダウン
-      ======================================= -->
-
-      <section class="countdown-card">
-
-        <p class="countdown-label">
-          最初の試験日まで
-        </p>
-
-        <p class="countdown">
-
-          あと
-
-          <strong
-            id="js-days-remaining"
-            class="countdown-number"
-          >
-            0
-          </strong>
-
-          日
-
-        </p>
-
-        <p
-          id="js-first-exam-date"
-          class="exam-date-text"
-        >
-        </p>
-
+      <section class="dashboard-hero" aria-label="冒険者ステータス">
+        <div>
+          <span class="level-pill" id="js-level-pill">Lv.1</span>
+          <p class="hero-title">今日も、一歩進もう。</p>
+          <div class="xp-row"><strong id="js-xp-value">0</strong><span>XP</span></div>
+          <progress id="js-xp-bar" class="field-progress xp-progress" max="100" value="0" aria-label="次のレベルまでの経験値"></progress>
+          <p id="js-xp-next">次まで100 XP</p>
+          <p class="activity-caption">XP・レベルは学習活動の記録です</p>
+        </div>
+        <img src="./assets/adventurer-cat.png" alt="冒険者の猫">
       </section>
 
-
-      <!-- ======================================
-           今日の学習
-      ======================================= -->
-
-      <section class="today-section">
-
-        <div class="section-header">
-
-          <div>
-
-            <p class="section-subtitle">
-              TODAY
-            </p>
-
-            <h2 class="section-title">
-              今日の学習
-            </h2>
-
-          </div>
-
-
-          <p class="today-total">
-
-            合計
-
-            <strong id="js-study-minutes">
-              0
-            </strong>
-
-            分
-
-          </p>
-
+      <section class="dashboard-quest" aria-labelledby="quest-title">
+        <div class="quest-heading"><h2 id="quest-title">今日のクエスト</h2><p>約<strong id="js-study-minutes">0</strong>分</p></div>
+        <div id="js-today-study" class="today-study-list"></div>
+        <button type="button" id="js-start-button" class="button">今日の冒険をはじめる</button>
+        <a class="expedition-back" id="home-resume" hidden></a>
+        <details id="home-other-tasks" class="quest-other" hidden><summary>ほかの予定</summary><div></div></details>
+        <div class="quest-mission">
+          <strong>今日のミッション</strong>
+          <span class="mission-reward">＋30 XP</span>
+          <p id="js-mission-text"></p>
         </div>
-
-
-        <div
-          id="js-today-study"
-          class="today-study-list"
-        >
-        </div>
-
-
-        <button
-          type="button"
-          id="js-start-button"
-          class="button"
-        >
-          学習を始める
-        </button>
-
       </section>
 
-
-      <!-- ======================================
-           7日間スケジュール
-      ======================================= -->
-
-      <section class="weekly-plan-section">
-
-        <div class="section-header">
-
-          <div>
-
-            <p class="section-subtitle">
-              WEEKLY PLAN
-            </p>
-
-            <h2 class="section-title">
-              これから7日間の学習予定
-            </h2>
-
-          </div>
-
-        </div>
-
-
-        <p class="weekly-plan-description">
-          試験日・各科目の診断結果・復習期限・科目の偏りを考慮して、自動で科目を割り当てています。
-        </p>
-
-
-        <div
-          id="js-weekly-plan"
-          class="weekly-plan-list"
-        >
-        </div>
-
+      <section class="dashboard-section">
+        <h2>今日の復習</h2><p id="home-review-count"></p>
+        <a class="expedition-back" id="adventure-review" href="./adventure.html?view=review">復習予定を見る</a>
       </section>
-
-
-      <!-- ======================================
-           科目
-      ======================================= -->
-
-      <section class="subject-section">
-
-        <div class="section-header">
-
-          <div>
-
-            <p class="section-subtitle">
-              SUBJECTS
-            </p>
-
-            <h2 class="section-title">
-              科目の進み具合
-            </h2>
-
-          </div>
-
-        </div>
-
-
-        <div id="js-subject-list">
-        </div>
-
+      <section class="dashboard-section">
+        <h2>7科目の進み具合</h2><ul id="home-progress" class="dashboard-progress"></ul>
+        <a class="expedition-back" href="./home.html?view=subjects">科目別の診断・学習詳細</a>
       </section>
-
-
-      <!-- ======================================
-           開発用
-      ======================================= -->
-
-      <section class="developer-section">
-
-        <p class="section-subtitle">
-          LEARNING DATA
-        </p>
-
-        <h2 class="section-title">
-          学習データの管理
-        </h2>
-
-        <p class="developer-text">
-          選択中の科目の診断・進捗と、全科目の学習履歴を削除します。試験設定は残ります。
-        </p>
-
-
-        <div class="developer-buttons">
-
-          <button type="button" id="js-export-data" class="developer-button">学習データを保存</button>
-          <label class="developer-button" for="js-import-data">バックアップを復元</label>
-          <input type="file" id="js-import-data" accept="application/json,.json" hidden>
-          <p id="js-data-status" class="developer-text" aria-live="polite"></p>
-
-
-          <button
-            type="button"
-            id="js-reset-all-learning"
-            class="developer-button developer-button-danger"
-          >
-            すべての学習データをリセット
-          </button>
-
-        </div>
-
+      <details class="dashboard-section schedule-summary">
+        <summary>これから7日間の学習予定</summary>
+        <p class="weekly-plan-description">試験日、診断結果、復習期限をもとに作った予定です。</p>
+        <div id="js-weekly-plan" class="weekly-plan-list"></div>
+      </details>
+      <section class="dashboard-section">
+        <h2>獲得した勲章と宝物</h2><div id="home-achievements"></div>
+        <a class="expedition-back" href="./adventure.html?view=growth">冒険の記録を見る</a>
       </section>
+    </div>
 
+    <section id="subject-details" hidden>
+      <a class="expedition-back" href="./home.html">ホームへ戻る</a>
+      <h1>科目別の診断・学習詳細</h1>
+      <div id="js-subject-list"></div>
     </section>
 
-  </main>
-
-
-  <script
-    type="module"
-    src="./js/home.js"
-  ></script>
-  <script src="./js/pwa.js"></script>
-
+    <section id="data-management" class="settings-view" hidden>
+      <a class="expedition-back" href="./home.html">ホームへ戻る</a>
+      <h1>設定</h1>
+      <section class="dashboard-section" id="study-settings"><h2>学習設定</h2></section>
+      <section class="dashboard-section" id="display-settings"><h2>表示・演出</h2></section>
+      <section class="dashboard-section">
+        <h2>データのバックアップ</h2>
+        <div class="developer-buttons">
+          <button type="button" id="js-export-data" class="developer-button">学習データを保存</button>
+          <button type="button" id="js-choose-backup" class="developer-button">バックアップを復元</button>
+          <input type="file" id="js-import-data" accept="application/json,.json" hidden>
+        </div>
+        <p id="js-data-status" aria-live="polite"></p>
+      </section>
+      <section class="dashboard-section">
+        <h2>アプリについて</h2>
+        <p>高認合格ナビ Ver.2。学習記録はこのブラウザに保存されます。端末を変える前にバックアップを保存してください。</p>
+        <p>一度オンラインで開いて準備ができると、教材をオフラインでも使えます。</p>
+      </section>
+      <section class="dashboard-section settings-danger">
+        <h2>学習データを削除</h2>
+        <p>科目別の操作では、選んだ科目の診断、進捗、学習履歴、関連する報酬を削除します。試験設定は保持されます。</p>
+        <details><summary>科目別リセット</summary><div id="subject-resets" class="developer-buttons"></div></details>
+        <button type="button" id="js-reset-all-learning" class="developer-button developer-button-danger">すべての学習データをリセット</button>
+      </section>
+    </section>
+  </div>
+</main>
+<script type="module" src="./js/home.js"></script>
+<script type="module" src="./js/v2-home.js"></script>
+<script type="module" src="./js/v2-shell.js"></script>
+<script src="./js/pwa.js"></script>
 </body>
-
 </html>

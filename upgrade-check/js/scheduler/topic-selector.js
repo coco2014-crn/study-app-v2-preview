@@ -199,6 +199,10 @@ function findWeakPrerequisite(
 
 // 基準日省略時は今日。計画生成では未来の予定日も指定できる。
 export function getDueReviewTopic(subjectId = "math", referenceDate = getTodayString()) {
+  return getDueReviewTopics(subjectId, referenceDate)[0] ?? null;
+}
+
+export function getDueReviewTopics(subjectId = "math", referenceDate = getTodayString()) {
 
   const diagnosticResult =
     getDiagnosticResult(subjectId);
@@ -208,7 +212,7 @@ export function getDueReviewTopic(subjectId = "math", referenceDate = getTodaySt
     !diagnosticResult
   ) {
 
-    return null;
+    return [];
 
   }
 
@@ -266,7 +270,7 @@ export function getDueReviewTopic(subjectId = "math", referenceDate = getTodaySt
     0
   ) {
 
-    return null;
+    return [];
 
   }
 
@@ -283,7 +287,7 @@ export function getDueReviewTopic(subjectId = "math", referenceDate = getTodaySt
   );
 
 
-  return dueTopics[0];
+  return dueTopics;
 
 }
 

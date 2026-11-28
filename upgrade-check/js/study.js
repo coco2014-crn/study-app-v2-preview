@@ -308,6 +308,11 @@ function selectTopic() {
     const topic = getSubjectWeakTopics().find(item => item.topic === studyDraft.topic);
     if (topic) return { topic, mode: studyDraft.mode };
   }
+  const requested = params.get("topic");
+  if (requested && Object.hasOwn(subject.curriculum, requested)) {
+    const topic = getSubjectWeakTopics().find(item => item.topic === requested) || subject.curriculum[requested];
+    return { topic, mode: params.get("mode") === "review" ? "review" : "normal" };
+  }
   const dueReview = getDueReviewTopic(subjectId);
   if (dueReview) return { topic: dueReview, mode: "review" };
 
@@ -341,6 +346,32 @@ function getReviewQuestions(lesson) {
 // 初期化
 // ========================================
 
+function renderStudyText(target, source) {
+  const sections = [];
+  let block;
+  function section(title = "") {
+    block = document.createElement("section");
+    block.className = /学習目標|要点|重要|ポイント/.test(title) ? "lesson-block lesson-key" : "lesson-block";
+    if (title) {
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      block.append(heading);
+    }
+    sections.push(block);
+  }
+  for (const line of (source ?? "").split(/\r?\n/)) {
+    if (!line.trim()) { block = null; continue; }
+    if (/^【[^】]+】$/.test(line.trim())) { section(line.trim()); continue; }
+    if (!block) section();
+    const text = document.createElement("p");
+    text.textContent = line;
+    if (subjectId === "math" && /[=＝＋−×÷]/.test(line) && !/[ぁ-んァ-ヶ一-龯]/.test(line)) text.className = "lesson-equation";
+    if (/^(STEP\s*\d|[①②③④⑤]|手順\s*\d)/i.test(line)) text.classList.add("lesson-step");
+    block.append(text);
+  }
+  target.replaceChildren(...sections);
+}
+
 function initializeStudy() {
 
   const diagnostic =
@@ -354,7 +385,7 @@ function initializeStudy() {
   // ======================================
 
   if (
-    !diagnostic
+    !diagnostic && !Object.hasOwn(subject.curriculum, params.get("topic"))
   ) {
 
     window.location.href =
@@ -459,8 +490,7 @@ function initializeStudy() {
         currentTopic.topicName;
 
 
-    lessonTextElement.textContent =
-      currentLesson.lesson;
+    renderStudyText(lessonTextElement, currentLesson.lesson);
 
     if (lessonMaterialElement) {
       lessonMaterialElement.replaceChildren();
@@ -629,8 +659,7 @@ exampleButton.addEventListener(
       `答え：${getExampleAnswerText(currentLesson.example)}`;
 
 
-    exampleExplanationElement.textContent =
-      currentLesson.example.explanation;
+    renderStudyText(exampleExplanationElement, currentLesson.example.explanation);
 
   }
 );
@@ -669,6 +698,11 @@ function displayPracticeQuestion() {
 
   practiceQuestionElement.textContent =
     question.question;
+  const meter = document.querySelector("#practice-meter");
+  if (meter) {
+    meter.max = currentQuestions.length;
+    meter.value = currentPracticeIndex + 1;
+  }
 
 
   practiceChoicesElement.innerHTML =
@@ -776,11 +810,19 @@ answerButton.addEventListener("click", () => {
   }
   if (correct) correctCount += 1;
   showAnswer(question, correct);
+  answerResultTitleElement.tabIndex = -1;
+  answerResultTitleElement.focus({ preventScroll: true });
+  answerResultElement.scrollIntoView({ block: "start" });
 });
 
 function showAnswer(question, correct) {
   answerResultTitleElement.textContent = correct ? "正解！" : "不正解";
-  answerExplanationElement.textContent = question.explanation;
+  const selected = currentAnswerResults[currentPracticeIndex]?.selectedAnswer;
+  const textFor = index => question.choices?.[index] ?? index;
+  document.querySelector("#js-answer-pair").textContent = correct
+    ? `正しい答え：${textFor(question.answer)}`
+    : `選んだ答え：${textFor(selected)} ／ 正しい答え：${textFor(question.answer)}`;
+  answerExplanationElement.textContent = [question.explanation, !correct && question.wrongExplanation].filter(Boolean).join("\n");
   answerButton.hidden = true;
   answerResultElement.hidden = false;
   for (const input of practiceChoicesElement.querySelectorAll("input")) input.disabled = true;
@@ -1093,6 +1135,7 @@ function saveCurrentStudyHistory() {
 // ========================================
 
 function finishStudy() {
+  if (!resultArea.hidden) return;
 
 
   practiceScoreElement.textContent =
@@ -1109,12 +1152,22 @@ function finishStudy() {
   resultArea.hidden = false;
 
   const saved = getStudyProgress(subjectId)[currentTopic.topic];
+  document.querySelector("#js-result-rate").textContent =
+    `/ ${currentQuestions.length}問（${Math.round(100 * correctCount / currentQuestions.length)}%）`;
+  document.querySelector("#js-next-adventure").href = `./adventure.html?view=map&subject=${encodeURIComponent(subjectId)}`;
+  const nextReview = document.querySelector("#js-next-review-date");
+  const reviewDate = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(saved.nextReviewDate || "");
+  nextReview.hidden = !reviewDate;
+  if (reviewDate) {
+    const [, year, month, day] = reviewDate;
+    nextReview.textContent = `次回の復習予定：${Number(year)}年${Number(month)}月${Number(day)}日`;
+  }
   if (saved.mastered === true) {
     resultMessageElement.textContent = "定着チェック全問正解です。この単元は定着済みになりました。";
     return;
   }
   if (getLearningState(saved) === "復習待ち") {
-    resultMessageElement.textContent = "復習待ちです。次回 " + saved.nextReviewDate + " の定着チェックで確認しましょう。";
+    resultMessageElement.textContent = "復習待ちです。次の定着チェックで確認しましょう。";
     return;
   }
 

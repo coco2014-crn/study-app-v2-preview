@@ -1,0 +1,373 @@
+{
+  "originals": {
+    "01_backgrounds/start-background.png": "3257094dc741aef4aa7da92be8a0d998cfc2bfaa592eb6539f38b22896f28c1f",
+    "02_worlds/map-biology.png": "ff3255a854379043437f25efa1346ac1ade482b2cbb8aa04efe08cd708d06276",
+    "02_worlds/map-history.png": "ce447620dbfd8b1dc3bac8cf81e3e4c06931eba31810254f1e44a0e7b6041053",
+    "02_worlds/map-science.png": "99da7d25e65f723efc0752292603a1d2c57ac41212606fd5be69f4634bcbdcd3",
+    "02_worlds/world-english.png": "8b17261d4ac440458ef1dd310951fd4cea6ca5acdf15d2a965aea5ac563aba7c",
+    "02_worlds/world-geography.png": "fa5d7689ff21065d5cb3f14df548e4bb29b12cb514f23b5bde2a5e17f7523442",
+    "02_worlds/world-math.png": "31d92c8c631ca6a2dbeaa1c07840445fbfb06f6494ba7b3a7ced2f4b613c596d",
+    "02_worlds/world-public.png": "47942fc65510a7cd48687293a95146a210841e0e990158d4cc69d2deac16f4eb",
+    "03_maps/map-biology.png": "834627b482da40ccd03cc2848b1f915c368b987c5f7b9a64ca914f165c48bce4",
+    "03_maps/map-english.png": "91322ab37817deed399cc1dc96f6abca607cef87e88ab22942a262b0f730036d",
+    "03_maps/map-geography.png": "1ddf92c22143294eff323e7c5f5ca9f5ece31e5106485921438fc8f8744d666f",
+    "03_maps/map-history.png": "19a61600dff328d7808ea0f72d95a36d5d823ce51a91e76f4d2cfba287a5fc20",
+    "03_maps/map-math.png": "1701ccb7f3838b7c8930fabb2cf25cc39b69675190cbb7fc7993a78c4f9b93ab",
+    "03_maps/map-public.png": "103585cae95bb4770ad8f5dd11121caaa745750cca615c617858bacbda539452",
+    "03_maps/map-science.png": "c38ed0955726fe70d83285ac24d7cb4c0398d98562d3ea1765b552488d679a86",
+    "04_characters/character-pose-sheet.png": "b720de2d9557905545e97d3aeb3e1faec73bc0e91b07791b6c6791bdebe8f217",
+    "05_badges/badge-sheet.png": "32e694767d7854f1075c81086f8a68a1226a31ec0a45ad7e9f36643f44de996e",
+    "06_collections/collection-sheet.png": "6304631a630c8b90ce09a994e283e5d14ea675fd79b89febfb6a1145f7219902"
+  },
+  "files": {
+    "backgrounds/start.webp": {
+      "source": "01_backgrounds/start-background.png",
+      "dimensions": [
+        980,
+        1470
+      ],
+      "bytes": 271630,
+      "sha256": "ab1c8dfd758afc79a3b16555ac9442901d9393b68d711c9369a01fa368c2378e"
+    },
+    "worlds/math.webp": {
+      "source": "02_worlds/world-math.png",
+      "dimensions": [
+        1000,
+        500
+      ],
+      "bytes": 160258,
+      "sha256": "3d632026579314f087def6ba2550c94b51f821a3ee11c413f4599bd29afa5247"
+    },
+    "maps/math.webp": {
+      "source": "03_maps/map-math.png",
+      "dimensions": [
+        1400,
+        788
+      ],
+      "bytes": 420736,
+      "sha256": "74acd64655ab7bdaff81620462e8bd1df9e06905d6334bb878728c3f9b237d83"
+    },
+    "worlds/english.webp": {
+      "source": "02_worlds/world-english.png",
+      "dimensions": [
+        1000,
+        500
+      ],
+      "bytes": 163658,
+      "sha256": "1b5e88d6025acefff3fb25e57f9417458537fa751e61c33c42eaed0d22c8f1a8"
+    },
+    "maps/english.webp": {
+      "source": "03_maps/map-english.png",
+      "dimensions": [
+        1400,
+        700
+      ],
+      "bytes": 306752,
+      "sha256": "66838ccb57df1909c01e914688471bf2f69bf01d9b4e986cc611eb8403b09e6d"
+    },
+    "worlds/public.webp": {
+      "source": "02_worlds/world-public.png",
+      "dimensions": [
+        1000,
+        563
+      ],
+      "bytes": 192494,
+      "sha256": "be4dc898dcefa7792f4d061b3d6e29407251baa8093754e5c9e00d8bfb7a13e8"
+    },
+    "maps/public.webp": {
+      "source": "03_maps/map-public.png",
+      "dimensions": [
+        1400,
+        788
+      ],
+      "bytes": 365582,
+      "sha256": "d3eeef404a8a246686201494759573f436b55d6fcb709e4f68cf84d295fff2a1"
+    },
+    "worlds/geography.webp": {
+      "source": "02_worlds/world-geography.png",
+      "dimensions": [
+        1000,
+        563
+      ],
+      "bytes": 203008,
+      "sha256": "cdeba60f711b8f0a673bba507f55e5df7e14b3a9a5c0f53a6ce67681038d8287"
+    },
+    "maps/geography.webp": {
+      "source": "03_maps/map-geography.png",
+      "dimensions": [
+        1400,
+        788
+      ],
+      "bytes": 358692,
+      "sha256": "ae65f00388c37c0f69d317f1726479a3ea02508097423884d13128ab154ab93a"
+    },
+    "worlds/history.webp": {
+      "source": "02_worlds/map-history.png",
+      "dimensions": [
+        1000,
+        563
+      ],
+      "bytes": 192908,
+      "sha256": "4cc394cb4c21e5d3ba4beaaabbde0446639315d64ec78f696cde5dec62f56230"
+    },
+    "maps/history.webp": {
+      "source": "03_maps/map-history.png",
+      "dimensions": [
+        1400,
+        788
+      ],
+      "bytes": 373870,
+      "sha256": "770421d4b8b847f8e37d61b74d619249b674bebc005b9a5d21059d58bea3d8a4"
+    },
+    "worlds/science.webp": {
+      "source": "02_worlds/map-science.png",
+      "dimensions": [
+        1000,
+        563
+      ],
+      "bytes": 170454,
+      "sha256": "676be5f6e225a3336e299bc3931794f385503c44cbf091d697030debf216edd9"
+    },
+    "maps/science.webp": {
+      "source": "03_maps/map-science.png",
+      "dimensions": [
+        1400,
+        788
+      ],
+      "bytes": 370604,
+      "sha256": "ceca05969ce486536d98fdb8c3095b59fce53001af90d8d85e157586ab4e077c"
+    },
+    "worlds/biology.webp": {
+      "source": "02_worlds/map-biology.png",
+      "dimensions": [
+        1000,
+        563
+      ],
+      "bytes": 210618,
+      "sha256": "39cfc30fcd9c87a8b97685645c0f5f6d6fca8949a7b037796893caac0949b171"
+    },
+    "maps/biology.webp": {
+      "source": "02_worlds/map-biology.png",
+      "dimensions": [
+        1369,
+        800
+      ],
+      "bytes": 331808,
+      "sha256": "acadea53322910370436f4d2f67d3c8b6a2fbacf7b81caea627534f0e6e20769",
+      "note": "森林ワールド原本から地図用に派生"
+    },
+    "badges/first-step.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 25136,
+      "sha256": "fb8af1700cd7e4a2167368a137dc9103bac60b1edb532e395000f9656cde9aa1"
+    },
+    "badges/first-review.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 25562,
+      "sha256": "f3ab67fcdd30eb96f37a56305afd61866f36279541caf4c2f1ef14d9e550fa16"
+    },
+    "badges/first-mock.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 25840,
+      "sha256": "cb4b7ca5e47adb6d62265188971cf3277b708d8f364c1c18206bf901f47375ca"
+    },
+    "badges/review-master.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 22842,
+      "sha256": "6c7432b71ca08a8b55064340b87616bd70447aa10673cef1a0b38c5efdc52ef5"
+    },
+    "badges/units-10.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 23898,
+      "sha256": "5d0451ff9131d35ab95a14b8bffc9b33308be3245805f84004f977901853ad2d"
+    },
+    "badges/units-30.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 23940,
+      "sha256": "8e8439d317478ed647008c422aadbc92221fe52b3253e5b8dcc61ae245f15423"
+    },
+    "badges/units-50.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 25902,
+      "sha256": "b401608172922bc1caa21547be17a368e8b7c03b30f828b455aad9eac716b59a"
+    },
+    "badges/units-100.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 21886,
+      "sha256": "0df4c05c5cc9d5eff1c8e14abadd59843a78bc3a71799d963ab32983b1e8bd8f"
+    },
+    "badges/complete-math.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 22762,
+      "sha256": "965a2a6941b43a91058bba944dec49265e40f5ccdcbc511fbebe6ea999fedab2"
+    },
+    "badges/complete-english.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 25582,
+      "sha256": "2a4ef4e8b4bcc980b17220f2eaf022dff5817a5cf34b8070d9db52a1a9429def"
+    },
+    "badges/complete-public.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 25706,
+      "sha256": "7549bd10aa880a5bedeff3dc319aec277b7373a956dd00e0d21b14e234d0921b"
+    },
+    "badges/complete-geography.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 22100,
+      "sha256": "739f223d7f752c4dad04c26f2e0b62e24c7df7fc941dd553ea21eec80da0df47"
+    },
+    "badges/complete-history.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 24802,
+      "sha256": "df56e2e3d5c8b70460c1d450d55cd12d0bcaee82b7fbc238e9a0f21cd273de30"
+    },
+    "badges/complete-science.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 26740,
+      "sha256": "760834aa7967659a3d9f8006af22c63b004b09d9f0cf82cce05988e22b6a1a13"
+    },
+    "badges/complete-biology.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 26688,
+      "sha256": "159bbee1589691c192f85f8e0265214446389c29c72adb837bf8a613f6848c0c"
+    },
+    "badges/all-subjects.webp": {
+      "source": "05_badges/badge-sheet.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 22114,
+      "sha256": "3f749a0c801b6c74a3cf752e4504ce27ee69a75855eea45c009b2736128c9b1d"
+    },
+    "collections/crystal.webp": {
+      "source": "06_collections/collection-sheet.png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "bytes": 37340,
+      "sha256": "941e8af1e5994d3411084a8b34b13340fbbe2dddc6b0247d61f0bdcf98cf574b"
+    },
+    "collections/compass.webp": {
+      "source": "06_collections/collection-sheet.png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "bytes": 35190,
+      "sha256": "70786c4058f4e4e3d4c3affee96172631f3820dc6f838611622ab885a04223a3"
+    },
+    "collections/book.webp": {
+      "source": "06_collections/collection-sheet.png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "bytes": 40642,
+      "sha256": "a3461fa693c653c827955046ccaadedac2a012cc37c08d5cd529e5dea997d426"
+    },
+    "collections/potion.webp": {
+      "source": "06_collections/collection-sheet.png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "bytes": 33498,
+      "sha256": "d1812391c93048ac2a14e5b07fcf37c59358722cabf25a9497028f3f29cdd825"
+    },
+    "collections/key.webp": {
+      "source": "06_collections/collection-sheet.png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "bytes": 40542,
+      "sha256": "defe42ed0d988495275c1c810a3c98b43954b0816ead1a2c1fb21edf73047c23"
+    },
+    "collections/coins.webp": {
+      "source": "06_collections/collection-sheet.png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "bytes": 43356,
+      "sha256": "30456ca17322456ad77b66f7199f80e954f747a2e6b13369241e9d75d1417093"
+    },
+    "collections/hourglass.webp": {
+      "source": "06_collections/collection-sheet.png",
+      "dimensions": [
+        300,
+        300
+      ],
+      "bytes": 42392,
+      "sha256": "ceb990c2cf91009be0dc64e43c90d622984d500a75a6ce6a386abbd4b442fae3"
+    }
+  },
+  "excluded": {
+    "03_maps/map-biology.png": "帆船・港・海。生物基礎の森林マップには不適合",
+    "04_characters/character-pose-sheet.png": "全ポーズに非公式のゴーグル。既存猫を使用"
+  },
+  "officialCharacter": "../adventurer-cat.png",
+  "icons": "icons/ui.svg"
+}

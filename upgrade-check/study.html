@@ -25,10 +25,11 @@
     href="./css/style.css"
   >
 
+<link rel="stylesheet" href="./css/adventure.css">
 </head>
 
 
-<body>
+<body class="adventure">
 
   <main class="main">
 
@@ -69,11 +70,11 @@
           まずここを確認
         </h2>
 
-        <p
+        <div
           id="js-lesson-text"
           class="study-text"
         >
-        </p>
+        </div>
 
         <div id="js-lesson-material" class="study-material" hidden></div>
 
@@ -112,17 +113,19 @@
 
         <ol id="js-example-choices" class="study-example-choices" hidden></ol>
 
+        <h3 class="lesson-label">答え</h3>
         <p
           id="js-example-answer"
           class="study-example-answer"
         >
         </p>
 
-        <p
+        <h3 class="lesson-label">解き方</h3>
+        <div
           id="js-example-explanation"
           class="study-text"
         >
-        </p>
+        </div>
 
 
         <button
@@ -200,6 +203,8 @@
           >
           </p>
 
+          <p id="js-answer-pair" class="answer-pair"></p>
+
           <p
             id="js-answer-explanation"
             class="study-text"
@@ -248,7 +253,7 @@
             0
           </strong>
 
-          問
+          <span id="js-result-rate"></span>
 
         </p>
 
@@ -258,14 +263,13 @@
           class="study-text"
         >
         </p>
+        <p id="js-next-review-date" class="study-text" hidden></p>
 
 
-        <a
-          href="./home.html"
-          class="button"
-        >
-          ホームへ戻る
-        </a>
+        <div class="study-clear-actions">
+          <a id="js-next-adventure" class="button" href="./adventure.html">次の学習へ</a>
+          <a class="expedition-back" href="./home.html">今日はここまで</a>
+        </div>
 
       </section>
 
@@ -278,6 +282,7 @@
     type="module"
     src="./js/study.js"
   ></script>
+  <script type="module" src="./js/v2-shell.js"></script>
   <script src="./js/pwa.js"></script>
 
 </body>
